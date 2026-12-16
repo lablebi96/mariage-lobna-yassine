@@ -4,10 +4,12 @@ Static wedding invitation site for Lobna & Yassine: vanilla HTML/CSS/JS, with no
 
 ## Two pages, two audiences
 
+**The private page is disabled.** It lives in `archives/civil-2026-lhay/`, outside the published `docs/`, so it isn't served. Its code and config are kept. Its `../` paths only resolve from its original location: to preview or re-enable it, `git mv archives/civil-2026-lhay docs/mariage-lobna-yassine/civil-2026-lhay`. Don't move it back unless asked. `main.js` and `style.css` must keep supporting it.
+
 | | Public page | Private page |
 |---|---|---|
 | Event | Celebration in Tunisia, 26 March 2027 | Civil ceremony in L'Haÿ-les-Roses, 24 October 2026 |
-| Folder | `docs/mariage-lobna-yassine/` | `docs/mariage-lobna-yassine/civil-2026-lhay/` |
+| Folder | `docs/mariage-lobna-yassine/` | `archives/civil-2026-lhay/` (disabled) |
 | Content | `js/config.js` | `civil-2026-lhay/config.js` |
 | RSVP form | Guests travelling from Europe (housing, transport) | Simple attendance |
 
@@ -30,7 +32,7 @@ cd docs && python -m http.server 8000
 ```
 
 - http://localhost:8000/mariage-lobna-yassine/
-- http://localhost:8000/mariage-lobna-yassine/civil-2026-lhay/
+- http://localhost:8000/mariage-lobna-yassine/civil-2026-lhay/ (only once moved back)
 
 Both configs contain the **live** RSVP endpoint, so submitting a form locally adds a real row and may email the couple. To test form behaviour, temporarily set `rsvp.endpoint` to `""` (falls back to a `mailto:` link) and restore it afterwards.
 

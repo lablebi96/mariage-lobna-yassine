@@ -7,13 +7,25 @@ build, pas de serveur à maintenir.
 
 ## 0. Deux mariages, deux pages
 
+> **La page des proches est désactivée.** Son dossier a été déplacé dans
+> `archives/civil-2026-lhay/`, hors de `docs/` : son code est conservé, mais
+> elle n'est plus publiée et son adresse renvoie une erreur 404. Les réponses
+> reçues restent dans le Google Sheet. Partout dans ce guide, les chemins
+> `docs/mariage-lobna-yassine/civil-2026-lhay/` désignent son ancienne place.
+>
+> **Pour la réactiver**, remettez le dossier à sa place, puis publiez :
+>
+> ```bash
+> git mv archives/civil-2026-lhay docs/mariage-lobna-yassine/civil-2026-lhay
+> ```
+
 Il y a **deux cérémonies**, et donc deux pages — qui partagent le même code,
 le même style et la même identité, mais pas le même public.
 
 | | Page publique | Page des proches |
 |---|---|---|
 | **Ce qu'elle annonce** | la célébration en Tunisie, **26 mars 2027** | la cérémonie civile à L'Haÿ-les-Roses, **octobre 2026** |
-| **Adresse** | `https://www.sayloby.com/mariage-lobna-yassine/` | `https://www.sayloby.com/mariage-lobna-yassine/civil-2026-lhay/` |
+| **Adresse** | `https://www.sayloby.com/mariage-lobna-yassine/` | désactivée |
 | **Qui la reçoit** | tous les invités | seulement le cercle très proche |
 | **Formulaire de réponse** | **oui, pour les invités venant d'Europe** (logement + transport) | **oui**, c'est là que tout se joue |
 | **Fichier à remplir** | `docs/mariage-lobna-yassine/js/config.js` | `docs/mariage-lobna-yassine/civil-2026-lhay/config.js` |
@@ -268,7 +280,7 @@ redémarrer de ce côté.
         ├── js/config.js       ← le fichier de la page publique
         ├── js/main.js         la logique (partagée : compte à rebours, galerie, RSVP)
         ├── images/            vos photos (servent aux deux pages)
-        └── civil-2026-lhay/
+        └── civil-2026-lhay/       DÉSACTIVÉE : rangée dans archives/ (voir §0)
             ├── index.html             PAGE DES PROCHES — la mairie
             ├── config.js              ← le fichier de la page des proches
             ├── effets-festifs.js      scintillement + feu d'artifice du hero
