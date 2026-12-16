@@ -289,7 +289,7 @@ a { color: var(--dore); }
 .jalon:last-child { padding-bottom: 0; }
 .jalon__heure {
   font-family: var(--serif); font-size: 1.05rem; color: var(--dore);
-  text-align: right; padding-top: .1rem;
+  text-align: right; padding: .1rem .7rem 0 0;
   font-variant-numeric: tabular-nums;
 }
 /* La pastille posée sur le trait */

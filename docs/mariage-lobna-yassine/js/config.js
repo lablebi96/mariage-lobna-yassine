@@ -34,7 +34,7 @@ window.MARIAGE_CONFIG = {
      dateAffichee est le texte montré à l'écran. Laissez "" pour qu'il soit
      écrit automatiquement à partir de dateISO (ex. « samedi 12 juin 2027 »).
      -------------------------------------------------------------------- */
-  dateISO: "2027-03-26T21:00:00+01:00",           // vendredi 26 mars 2027, 21h00
+  dateISO: "2027-03-26T19:30:00+01:00",           // vendredi 26 mars 2027, 19h30
   dateAffichee: "",                                // auto → « vendredi 26 mars 2027 »
 
   /* Mention affichée sous la date, quand celle-ci n'est pas encore ferme.
@@ -72,7 +72,7 @@ window.MARIAGE_CONFIG = {
   lieu: {
     nom: "Vienna Event House",
     adresse: "Ben Arous, Tunis, Tunisie",
-    heureArrivee: "Accueil des invités à partir de 21h00",
+    heureArrivee: "Accueil des invités à partir de 19h30",
     // Vérifiez que la carte pointe au bon endroit ; sinon, remplacez cette
     // ligne par des coordonnées GPS relevées sur Google Maps (ex. "36.75, 10.22").
     mapsQuery: "Vienna Event House, Ben Arous, Tunisie",
@@ -84,11 +84,8 @@ window.MARIAGE_CONFIG = {
      Ajoutez ou supprimez des blocs { … } librement : la timeline s'adapte.
      -------------------------------------------------------------------- */
   programme: [
-    // ⚠ HORAIRES À CONFIRMER — seul « 21h00 » nous a été communiqué.
-    { heure: "21h00", titre: "Accueil des invités", texte: "[À COMPLÉTER]" },
-    { heure: "22h00", titre: "Entrée des mariés",   texte: "[À COMPLÉTER]" },
-    { heure: "23h00", titre: "Dîner",               texte: "[À COMPLÉTER]" },
-    { heure: "00h30", titre: "Soirée",              texte: "[À COMPLÉTER] Ouverture du bal, puis dancefloor." }
+    { heure: "19h30", titre: "Accueil des invités", texte: "La soirée commence à partir de 19h30." },
+    { heure: "Ensuite", titre: "C'est une surprise !", texte: "Nous n'en dirons pas plus : la suite se découvre sur place." }
   ],
 
   /* --- 6. GALERIE PHOTOS ----------------------------------------------
@@ -152,7 +149,7 @@ window.MARIAGE_CONFIG = {
      Chaque bloc dont le "texte" est vide disparaît de la page.
      -------------------------------------------------------------------- */
   infos: {
-    dressCode:   { titre: "Dress code",   texte: "[À COMPLÉTER] Tenue de soirée. Évitez le blanc." },
+    dressCode:   { titre: "Dress code",   texte: "Classique / chic." },
     hebergement: {
       titre: "Hébergement",
       texte: "Vous venez d'Europe ? Nous louons des appartements pour vous " +
@@ -167,7 +164,7 @@ window.MARIAGE_CONFIG = {
       lienTexte: "Je réponds au formulaire",
       lienUrl: "#rsvp"
     },
-    contact:     { titre: "Une question ?", texte: "[À COMPLÉTER] Écrivez-nous, nous répondons vite." }
+    contact:     { titre: "Une question ?", texte: "Écrivez-nous, nous répondons vite." }
   },
 
   /* Contacts cliquables affichés en bas de page. Laisser "" pour masquer. */
