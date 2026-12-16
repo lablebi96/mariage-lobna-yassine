@@ -297,6 +297,14 @@
         if (grille.children.length === 0) { masquer(section); }
       });
 
+      /* Les proportions réelles, pour qu'une feuille de style puisse montrer
+         la photo entière. Sans effet si le CSS n'utilise pas --ratio. */
+      img.addEventListener("load", function () {
+        if (img.naturalHeight) {
+          bouton.style.setProperty("--ratio", (img.naturalWidth / img.naturalHeight).toFixed(3));
+        }
+      });
+
       img.src = DOSSIER_IMAGES + photo.fichier;
 
       bouton.appendChild(img);
@@ -359,6 +367,23 @@
     $("lightbox-fermer").addEventListener("click", fermer);
     $("lightbox-prec").addEventListener("click", function () { montrer(indexCourant - 1); });
     $("lightbox-suiv").addEventListener("click", function () { montrer(indexCourant + 1); });
+
+    /* Au doigt, on glisse d'une photo à l'autre. À deux doigts c'est un zoom :
+       on n'y touche pas. */
+    var glisse = null;
+    boite.addEventListener("touchstart", function (e) {
+      glisse = e.touches.length === 1
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    boite.addEventListener("touchend", function (e) {
+      if (!glisse) { return; }
+      var dx = e.changedTouches[0].clientX - glisse.x;
+      var dy = e.changedTouches[0].clientY - glisse.y;
+      glisse = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        montrer(indexCourant + (dx < 0 ? 1 : -1));
+      }
+    });
 
     /* Un clic sur le fond (et pas sur l'image ou un bouton) ferme. */
     boite.addEventListener("click", function (e) { if (e.target === boite) { fermer(); } });
@@ -473,8 +498,8 @@
 
     /* --- Bloc « voyage » (page de Tunis, invités venant d'Europe) ------
        Logement, transport, dates : n'existe que si config.rsvp.voyage est
-       renseigné ET que le bloc est présent dans le HTML. La page civile n'a
-       ni l'un ni l'autre, et se comporte exactement comme avant. */
+       renseigné ET que le bloc est présent dans le HTML. Sans l'un ou
+       l'autre, le formulaire reste celui de la simple présence. */
     var V = (R.voyage && typeof R.voyage === "object") ? R.voyage : null;
     var champsVoyage = V ? $("champs-voyage") : null;
     if (champsVoyage) {
@@ -686,6 +711,8 @@
             "ok"
           );
           form.appendChild(etat);
+          /* Prévient la page, qui peut saluer la réponse à sa façon. */
+          document.dispatchEvent(new CustomEvent("rsvp:envoye", { detail: { vient: vient } }));
         })
         .catch(function (err) {
           /* Seul cas réellement détectable : l'échec réseau.

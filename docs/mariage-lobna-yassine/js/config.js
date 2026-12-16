@@ -12,16 +12,16 @@
    - Après modification : enregistrer le fichier, puis rafraîchir la page.
    ========================================================================== */
 
-/* ⚠ Ce fichier ne concerne QUE la page publique (la célébration en Tunisie).
-   La cérémonie civile à L'Haÿ-les-Roses a sa propre page et son propre
-   fichier :  civil-2026-lhay/config.js                                    */
-
 window.MARIAGE_CONFIG = {
 
   /* --- 1. LE COUPLE -------------------------------------------------- */
   couple: {
     prenomA: "Lobna",
-    prenomB: "Yassine"
+    prenomB: "Yassine",
+    // Les prénoms en arabe (لبنى وياسين), écrits sur la photo une fois la porte
+    // franchie, et en pied de page. C'est un dessin : pour changer
+    // l'orthographe, il faut refaire le fichier. "" les fait disparaître.
+    prenomsArabes: "images/prenoms-arabes.svg"
   },
 
   /* --- 2. LA DATE ----------------------------------------------------
@@ -85,8 +85,24 @@ window.MARIAGE_CONFIG = {
      -------------------------------------------------------------------- */
   programme: [
     { heure: "19h30", titre: "Accueil des invités", texte: "La soirée commence à partir de 19h30." },
-    { heure: "Ensuite", titre: "C'est une surprise !", texte: "Nous n'en dirons pas plus : la suite se découvre sur place." }
+    { heure: "Ensuite", titre: "C'est une surprise !", texte: "Nous n'en dirons pas plus : la suite se découvre sur place." }
   ],
+
+  /* La porte de la surprise : l'invité peut y frapper. Les réponses défilent
+     dans l'ordre. invitation: "" en fait une porte simplement décorative. */
+  surprise: {
+    invitation: "Frappez à la porte, pour voir…",
+    reponses: [
+      "Qui est là ?",
+      "Presque… mais non, c'est une surprise !",
+      "Patience. Rendez-vous le 26 mars."
+    ]
+  },
+
+  /* Fichier d'agenda proposé sous l'adresse. ⚠ Il contient sa propre copie
+     de la date, de l'heure et du lieu : modifiez-le aussi s'ils changent.
+     Laisser "" pour masquer le bouton. */
+  calendrier: "mariage.ics",
 
   /* --- 6. GALERIE PHOTOS ----------------------------------------------
      Déposez vos photos dans le dossier images/ puis listez-les ici.
@@ -95,15 +111,17 @@ window.MARIAGE_CONFIG = {
      Laisser la liste vide ([]) masque la section.
      -------------------------------------------------------------------- */
   galerie: [
-    { fichier: "photo-1.jpg", alt: "Lobna et Yassine devant la tour Eiffel, à Paris" },
-    { fichier: "photo-2.jpg", alt: "Main dans la main dans une ruelle de La Valette, le soir" },
-    { fichier: "photo-3.jpg", alt: "Lobna et Yassine devant la gare centrale d'Amsterdam" },
-    { fichier: "photo-4.jpg", alt: "Lobna et Yassine à l'entrée de la course Hyrox, à Gand" }
+    { fichier: "photo-5.jpg", alt: "Lobna et Yassine rient sous un parapluie transparent, devant la tour Eiffel" },
+    { fichier: "photo-6.jpg", alt: "Front contre front sous le pont de Bir-Hakeim, à Paris" },
+    { fichier: "photo-7.jpg", alt: "Lobna ajuste la cravate de Yassine, au bord de la Seine" },
+    { fichier: "photo-8.jpg", alt: "Yassine fait tourner Lobna sur un pont, devant la tour Eiffel" },
+    { fichier: "photo-9.jpg", alt: "Lobna et Yassine montrent leurs alliances en riant" },
+    { fichier: "photo-10.jpg", alt: "Face à face sous une arche de pierre, la tour Eiffel au loin, en noir et blanc" }
   ],
 
-  /* Photo affichée en fond de la première page (dans images/).
-     Laisser "" pour un fond dégradé uni. */
-  photoAccueil: "couple.jpg",
+  /* Photo visible par la porte ouverte (dans images/), en portrait et bien
+     centrée. Laisser "" pour une simple lumière dorée. */
+  photoAccueil: "porte.jpg",
 
   /* --- 7. RSVP — INVITÉS VENANT D'EUROPE ---------------------------
      Ce formulaire sert à organiser l'accueil des invités qui viennent
@@ -111,14 +129,14 @@ window.MARIAGE_CONFIG = {
      aller-retour vers la salle le vendredi soir. Les invités de Tunisie
      n'ont rien à remplir — c'est écrit en tête de section.
 
-     Les réponses arrivent dans le même Google Sheet que la mairie, dans
-     un onglet à part : « Tunisie — Europe » (voir apps-script/Code.gs).
+     Les réponses arrivent dans le Google Sheet, onglet « Tunisie — Europe »
+     (voir apps-script/Code.gs).
      ⚠ Le script Google doit avoir été mis à jour ET redéployé (nouvelle
      version), sinon les colonnes logement / transport sont perdues.
      -------------------------------------------------------------------- */
   rsvp: {
     actif: true,
-    titre: "Vous venez d'Europe ?",
+    titre: "Vous venez d'Europe ?",
 
     endpoint: "https://script.google.com/macros/s/AKfycbwDrco6-LqiB7I2Ir87Ip70QxDCYWiGT7uuJ3JqArfcKkBGK6enO5xiU051lekuwQZK/exec",
     emailSecours: "yassouna.rouis@gmail.com",
@@ -130,7 +148,7 @@ window.MARIAGE_CONFIG = {
                 "réponse par foyer suffit.",
 
     note: "Ce formulaire concerne uniquement les invités qui font le voyage " +
-          "depuis l'Europe. Vous vivez en Tunisie ? Il n'y a rien à remplir : " +
+          "depuis l'Europe. Vous vivez en Tunisie ? Il n'y a rien à remplir : " +
           "nous avons hâte de vous retrouver le 26 mars.",
 
     evenement: "Tunisie — 26 mars 2027",
@@ -139,8 +157,8 @@ window.MARIAGE_CONFIG = {
        Supprimer ce bloc revient au formulaire simple. */
     voyage: {
       libelleAccompagnants: "Personnes voyageant avec vous",
-      logementQuestion: "Souhaitez-vous être logé·e dans l'un de nos appartements, du jeudi 25 au samedi 27 mars ?",
-      transportQuestion: "Souhaitez-vous profiter du transport aller-retour vers la salle, le vendredi soir ?",
+      logementQuestion: "Souhaitez-vous être logé·e dans l'un de nos appartements, du jeudi 25 au samedi 27 mars ?",
+      transportQuestion: "Souhaitez-vous profiter du transport aller-retour vers la salle, le vendredi soir ?",
       boutonTexte: "Envoyer ma réponse"
     }
   },
@@ -152,7 +170,7 @@ window.MARIAGE_CONFIG = {
     dressCode:   { titre: "Dress code",   texte: "Classique / chic." },
     hebergement: {
       titre: "Hébergement",
-      texte: "Vous venez d'Europe ? Nous louons des appartements pour vous " +
+      texte: "Vous venez d'Europe ? Nous louons des appartements pour vous " +
              "accueillir du jeudi 25 au samedi 27 mars.",
       lienTexte: "Je réponds au formulaire",
       lienUrl: "#rsvp"
@@ -160,12 +178,12 @@ window.MARIAGE_CONFIG = {
     transport: {
       titre: "Transport",
       texte: "Le vendredi soir, nous organisons l'aller-retour entre les " +
-             "appartements et la salle : pas besoin de voiture ni de taxi.",
+             "appartements et la salle : pas besoin de voiture ni de taxi.",
       lienTexte: "Je réponds au formulaire",
       lienUrl: "#rsvp"
     },
     contact: {
-      titre: "Une question ?",
+      titre: "Une question ?",
       texte: "Écrivez-nous, nous répondons vite.",
       lienTexte: "Nous écrire sur WhatsApp",
       lienUrl: "https://wa.me/33780813250"
@@ -179,13 +197,15 @@ window.MARIAGE_CONFIG = {
   },
 
   /* --- 9. PALETTE (optionnel) -----------------------------------------
-     Modifier ces couleurs change tout le site. Format hexadécimal.
+     Les couleurs des céramiques de Nabeul et de Qallaline. Modifier ces
+     valeurs change toute la page, sauf les dessins (porte et carreaux),
+     dont les couleurs sont dans images/porte-*.svg et images/carreau.svg.
      -------------------------------------------------------------------- */
   palette: {
-    creme:  "#faf6f1",   // fond général
-    blush:  "#e3c4bd",   // rose poudré, accents doux
-    dore:   "#b8935a",   // doré, traits et boutons
-    encre:  "#3b3230",   // texte
-    sauge:  "#9aa892"    // vert doux, touches secondaires
+    chaux:  "#f7f9fc",   // blanc de chaux, fond général
+    bleu:   "#1d3f9e",   // cobalt : accueil, titres, boutons, pied de page
+    nuit:   "#12235c",   // bleu nuit : la soirée, le texte
+    azur:   "#3f8fd6",   // bleu des portes
+    safran: "#f4b731"    // jaune : lumière, formulaire
   }
 };

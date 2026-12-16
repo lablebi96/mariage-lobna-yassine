@@ -387,7 +387,7 @@ a { color: var(--dore); }
   text-transform: none; letter-spacing: 0; font-weight: 400;
 }
 
-/* Rappel placé après le formulaire (ex. « ceci ne concerne que la mairie »). */
+/* Rappel placé après le formulaire (à qui il s'adresse, par exemple). */
 .rsvp__note {
   margin: 1.75rem auto 0; max-width: 34rem;
   font-size: .88rem; font-style: italic; color: var(--encre-doux);

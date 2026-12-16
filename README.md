@@ -7,13 +7,25 @@ build, pas de serveur à maintenir.
 
 ## 0. Deux mariages, deux pages
 
+> **La page des proches est désactivée.** Son dossier a été déplacé dans
+> `archives/civil-2026-lhay/`, hors de `docs/` : son code est conservé, mais
+> elle n'est plus publiée et son adresse renvoie une erreur 404. Les réponses
+> reçues restent dans le Google Sheet. Partout dans ce guide, les chemins
+> `docs/mariage-lobna-yassine/civil-2026-lhay/` désignent son ancienne place.
+>
+> **Pour la réactiver**, remettez le dossier à sa place, puis publiez :
+>
+> ```bash
+> git mv archives/civil-2026-lhay docs/mariage-lobna-yassine/civil-2026-lhay
+> ```
+
 Il y a **deux cérémonies**, et donc deux pages — qui partagent le même code,
 le même style et la même identité, mais pas le même public.
 
 | | Page publique | Page des proches |
 |---|---|---|
 | **Ce qu'elle annonce** | la célébration en Tunisie, **26 mars 2027** | la cérémonie civile à L'Haÿ-les-Roses, **octobre 2026** |
-| **Adresse** | `https://www.sayloby.com/mariage-lobna-yassine/` | `https://www.sayloby.com/mariage-lobna-yassine/civil-2026-lhay/` |
+| **Adresse** | `https://www.sayloby.com/mariage-lobna-yassine/` | désactivée |
 | **Qui la reçoit** | tous les invités | seulement le cercle très proche |
 | **Formulaire de réponse** | **oui, pour les invités venant d'Europe** (logement + transport) | **oui**, c'est là que tout se joue |
 | **Fichier à remplir** | `docs/mariage-lobna-yassine/js/config.js` | `docs/mariage-lobna-yassine/civil-2026-lhay/config.js` |
@@ -263,11 +275,14 @@ redémarrer de ce côté.
     ├── .nojekyll              GitHub sert les fichiers tels quels
     └── mariage-lobna-yassine/
         ├── index.html         PAGE PUBLIQUE — la Tunisie
-        ├── css/style.css      tout le style (partagé par les deux pages)
+        ├── css/style.css      le style commun aux deux pages
+        ├── css/tunis.css      l'habillage de la page publique (la porte, les faïences)
         ├── js/config.js       ← le fichier de la page publique
         ├── js/main.js         la logique (partagée : compte à rebours, galerie, RSVP)
+        ├── js/tunis.js        les effets de la page publique (la traversée, le jasmin…)
+        ├── mariage.ics        le fichier du bouton « Ajouter à mon agenda »
         ├── images/            vos photos (servent aux deux pages)
-        └── civil-2026-lhay/
+        └── civil-2026-lhay/       DÉSACTIVÉE : rangée dans archives/ (voir §0)
             ├── index.html             PAGE DES PROCHES — la mairie
             ├── config.js              ← le fichier de la page des proches
             ├── effets-festifs.js      scintillement + feu d'artifice du hero
@@ -279,9 +294,10 @@ qu'une fois : la page des proches les charge avec `../`. Tout ce qui distingue
 les deux pages tient dans leur `config.js`. Corriger un bug, c'est le corriger
 partout.
 
-Les deux `index.html` sont volontairement identiques, aux chemins et aux
-métadonnées près. Si vous touchez à la structure de l'un, régénérez l'autre
-plutôt que de recopier à la main :
+Les deux `index.html` partagent les mêmes `id` (c'est par eux que `main.js`
+remplit la page), mais plus la même mise en page : la page publique a son
+propre habillage, décrit ci-dessous. **N'utilisez plus la commande suivante**,
+gardée pour mémoire : elle écraserait la page civile.
 
 ```bash
 cd docs/mariage-lobna-yassine
@@ -302,6 +318,29 @@ page civile.
 > et les deux lignes qui chargent `effets-festifs.css`/`.js`. Si vous
 > régénérez après ce jour, rajoutez-les à la main (ou recopiez-les depuis
 > une sauvegarde du fichier).
+
+### L'habillage de la page publique : la porte ouverte
+
+Une porte cloutée tunisienne s'ouvre au chargement sur la photo d'accueil.
+En défilant, l'invité la franchit : la photo remplit l'écran et vos prénoms
+s'y écrivent en arabe. Tout est dans `css/tunis.css` et `js/tunis.js`, chargés
+par cette page seulement. Les dessins sont des SVG du dossier `images/` :
+`porte-vantail.svg` (un battant, l'autre est son miroir), `porte-cadre.svg`
+`carreau.svg` et `carreau-envers.svg` (les deux faces des faïences du pied de
+page) et `prenoms-arabes.svg` (vos prénoms en arabe).
+
+Dans `js/config.js` :
+
+- `couple.prenomsArabes` : le dessin des prénoms en arabe ; `""` les retire ;
+- `surprise` : ce que répond la porte quand un invité y frappe ;
+- `calendrier` : le fichier d'agenda. **`mariage.ics` a sa propre copie de la
+  date, de l'heure et du lieu** : s'ils changent, corrigez-le aussi. L'heure y
+  est en temps universel (19h30 à Tunis = `183000Z`).
+
+Les couleurs se changent dans `js/config.js` → `palette`, sauf celles des
+dessins, qui sont dans les SVG. Avec « mouvement réduit » activé, la porte
+est ouverte d'emblée et rien ne bouge ; couché, un téléphone garde aussi
+l'accueil ordinaire, faute de hauteur.
 
 ### L'habillage festif du hero (page civile uniquement)
 

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lobna et Yassine//Mariage//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mariage-2027-03-26@sayloby.com
+DTSTAMP:20261216T120000Z
+DTSTART:20270326T183000Z
+SUMMARY:Mariage de Lobna & Yassine
+LOCATION:Vienna Event House\, Ben Arous\, Tunis\, Tunisie
+DESCRIPTION:Accueil des invités à partir de 19h30 (heure de Tunis).
+END:VEVENT
+END:VCALENDAR
