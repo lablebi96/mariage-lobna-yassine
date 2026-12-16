@@ -17,7 +17,11 @@ window.MARIAGE_CONFIG = {
   /* --- 1. LE COUPLE -------------------------------------------------- */
   couple: {
     prenomA: "Lobna",
-    prenomB: "Yassine"
+    prenomB: "Yassine",
+    // Les prénoms en arabe (لبنى وياسين), écrits sur la photo une fois la porte
+    // franchie, et en pied de page. C'est un dessin : pour changer
+    // l'orthographe, il faut refaire le fichier. "" les fait disparaître.
+    prenomsArabes: "images/prenoms-arabes.svg"
   },
 
   /* --- 2. LA DATE ----------------------------------------------------
@@ -83,6 +87,22 @@ window.MARIAGE_CONFIG = {
     { heure: "19h30", titre: "Accueil des invités", texte: "La soirée commence à partir de 19h30." },
     { heure: "Ensuite", titre: "C'est une surprise !", texte: "Nous n'en dirons pas plus : la suite se découvre sur place." }
   ],
+
+  /* La porte de la surprise : l'invité peut y frapper. Les réponses défilent
+     dans l'ordre. invitation: "" en fait une porte simplement décorative. */
+  surprise: {
+    invitation: "Frappez à la porte, pour voir…",
+    reponses: [
+      "Qui est là ?",
+      "Presque… mais non, c'est une surprise !",
+      "Patience. Rendez-vous le 26 mars."
+    ]
+  },
+
+  /* Fichier d'agenda proposé sous l'adresse. ⚠ Il contient sa propre copie
+     de la date, de l'heure et du lieu : modifiez-le aussi s'ils changent.
+     Laisser "" pour masquer le bouton. */
+  calendrier: "mariage.ics",
 
   /* --- 6. GALERIE PHOTOS ----------------------------------------------
      Déposez vos photos dans le dossier images/ puis listez-les ici.

@@ -21,7 +21,9 @@ Static wedding invitation site for Lobna & Yassine: vanilla HTML/CSS/JS, with no
 - `docs/index.html`: redirects the domain root to the public page.
 - `docs/mariage-lobna-yassine/js/main.js` and `css/style.css`: **shared by both pages**; the private page loads them through `../`. Check both pages after any change.
 - `css/tunis.css`: the public page's look (opening door, tile colours), loaded after `style.css` by that page only. Restyle the public page here, not in `style.css`.
-- `images/porte-vantail.svg` (one door leaf, mirrored in CSS for the other), `porte-cadre.svg` and `carreau.svg` (footer tiles): the public page's drawings.
+- `js/tunis.js`: the public page's motion and extras (walking through the door on scroll, jasmine canvas, knockable door, −/+ stepper, shortcut bar, footer tiles). Loaded after `main.js` by that page only; the page must stay complete without it and with reduced motion. `main.js` announces a sent RSVP with an `rsvp:envoye` event on `document`.
+- `mariage.ics`: calendar file behind "Ajouter à mon agenda", with its own copy of the date, time (UTC) and place.
+- `images/porte-vantail.svg` (one door leaf, mirrored in CSS for the other), `porte-cadre.svg`, `carreau.svg` and `carreau-envers.svg` (two faces of the footer tiles) and `prenoms-arabes.svg`: the public page's drawings. The Arabic names are outlines on purpose: one WebKit build misplaced the letters' dots when they were live text.
 - `civil-2026-lhay/effets-festifs.{js,css}`: canvas sparkles and fireworks in the hero, private page only.
 - `apps-script/Code.gs`: RSVP backend. This is only a source copy; the live one is pasted into the Apps Script editor.
 

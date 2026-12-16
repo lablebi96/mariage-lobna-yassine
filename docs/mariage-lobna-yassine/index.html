@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lobna &amp; Yassine — Notre mariage</title>
 <meta name="description" content="Toutes les informations pratiques et la confirmation de présence pour le mariage de Lobna et Yassine.">
 <!-- Page privée : envoyée par lien aux invités, elle n'a pas vocation à être trouvée dans Google. -->
@@ -34,6 +34,8 @@
 <!-- =====================================================================
      1. ACCUEIL
      ===================================================================== -->
+<!-- .passage donne sa longueur à la traversée de la porte (js/tunis.js). -->
+<div class="passage" id="passage">
 <header class="hero" id="accueil">
   <!-- Les deux prénoms encadrent la porte : elle est donc dans le titre, mais
        muette pour les lecteurs d'écran, qui lisent « Lobna & Yassine ». -->
@@ -66,7 +68,11 @@
 
     <a class="bouton bouton--clair" id="hero-bouton" href="#rsvp">Confirmer ma présence</a>
   </div>
+
+  <div class="hero__voile-nuit" id="hero-voile" aria-hidden="true"></div>
+  <div class="hero__arabe prenoms-arabes" id="hero-arabe" aria-hidden="true" hidden></div>
 </header>
+</div>
 
 <main id="contenu">
 
@@ -99,6 +105,7 @@
       <p class="lieu__adresse" id="lieu-adresse"></p>
       <p class="lieu__heure" id="lieu-heure"></p>
       <a class="bouton" id="lieu-bouton-maps" href="#" target="_blank" rel="noopener" hidden>Ouvrir dans Maps</a>
+      <a class="bouton" id="lieu-agenda" href="#" download hidden>Ajouter à mon agenda</a>
     </div>
 
     <div class="carte" id="carte" hidden>
@@ -126,11 +133,14 @@
         <ol class="timeline" id="timeline"></ol>
       </div>
       <!-- La surprise : la même porte, à peine entrouverte. -->
-      <div class="porte porte--surprise anim" aria-hidden="true">
+      <div class="surprise">
+      <p class="surprise__texte" id="surprise-texte" role="status" hidden></p>
+      <button class="porte porte--surprise anim" id="surprise-porte" type="button" aria-label="Frapper à la porte">
         <span class="porte__ouverture"></span>
         <img class="porte__cadre" src="images/porte-cadre.svg" alt="" width="520" height="690" loading="lazy">
         <img class="porte__vantail porte__vantail--g" src="images/porte-vantail.svg" alt="" width="200" height="620" loading="lazy">
         <img class="porte__vantail porte__vantail--d" src="images/porte-vantail.svg" alt="" width="200" height="620" loading="lazy">
+      </button>
       </div>
     </div>
   </section>
@@ -297,9 +307,19 @@
 </main>
 
 <footer class="pied">
+  <div class="faiences" id="faiences" aria-hidden="true"></div>
   <p class="pied__noms"><span id="pied-a">Lobna</span> &amp; <span id="pied-b">Yassine</span></p>
+  <div class="pied__arabe prenoms-arabes" id="pied-arabe" aria-hidden="true" hidden></div>
   <p class="pied__date" id="pied-date"></p>
 </footer>
+
+<nav class="raccourcis" id="raccourcis" aria-label="Raccourcis" hidden>
+  <a href="#lieu">Lieu</a>
+  <a href="#programme">Soirée</a>
+  <a href="#galerie">Photos</a>
+  <a href="#infos">Infos</a>
+  <a class="raccourcis__reponse" href="#rsvp">Répondre</a>
+</nav>
 
 <!-- Visionneuse plein écran de la galerie -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en grand" hidden>
@@ -311,5 +331,6 @@
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
+<script src="js/tunis.js"></script>
 </body>
 </html>

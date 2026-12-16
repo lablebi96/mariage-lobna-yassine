@@ -35,6 +35,7 @@
   --traversee: cubic-bezier(.77, 0, .175, 1);    /* un objet lourd qui se déplace */
 }
 
+html { -webkit-tap-highlight-color: transparent; }   /* chaque cible a son :active */
 html { scrollbar-color: var(--azur) var(--chaux); }
 body { font-size: 1.125rem; line-height: 1.6; }   /* Mada est petite d'œil */
 ::selection { background: var(--safran); color: var(--nuit); }
@@ -131,6 +132,76 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
 
 /* --- L'annonce, sous la porte --- */
 .hero__annonce { position: relative; text-align: center; }
+
+/* --- La traversée (js/tunis.js) ---
+   .passage--actif fige l'accueil pendant que l'invité franchit la porte ;
+   la page monte ensuite par-dessus la photo. Sans cette classe (mouvement
+   réduit, écran trop bas, pas de script), l'accueil est une section normale. */
+.hero__voile-nuit, .hero__arabe { display: none; }
+.passage--actif { height: 290vh; height: 290lvh; }
+.passage--actif .hero {
+  position: sticky; top: 0;
+  height: 100vh; height: 100lvh;
+  /* lvh : pas de vide en bas quand la barre d'adresse se replie. Le surplus
+     est rendu en marge, pour que le bouton reste visible à l'arrivée. */
+  padding-bottom: 2.25rem; padding-bottom: calc(2.25rem + 100lvh - 100svh);
+}
+.passage--actif .porte { z-index: 2; }
+.passage--actif .hero__esperluette { z-index: 3; }
+.passage--actif .hero__voile-nuit {
+  display: block; position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 30%, rgba(12, 24, 66, .82) 82%);
+}
+.passage--actif .hero__arabe {
+  display: block; position: absolute; z-index: 5; left: 50%;
+  bottom: 9vh; bottom: calc(100lvh - 100svh + 9svh);
+  width: min(78vw, 50rem, 100vh); transform: translateX(-50%);
+  background: #fff; clip-path: inset(0 0 0 100%); pointer-events: none;
+}
+/* La page arrive elle aussi sous la forme d'un arc. */
+.passage--actif ~ main {
+  --arc: clamp(3rem, 14vw, 11rem);
+  position: relative; z-index: 1;
+  margin-top: -100vh; margin-top: -100lvh;
+  background: var(--chaux);
+  border-radius: 50% 50% 0 0 / var(--arc) var(--arc) 0 0;
+}
+.passage--actif ~ main .histoire { padding-top: calc(var(--arc) + 1.5rem); }
+@media (min-width: 60rem) {
+  .passage--actif { height: 330vh; height: 330lvh; }
+}
+
+/* Le dessin sert de pochoir : la couleur vient du fond. */
+.prenoms-arabes {
+  aspect-ratio: 3589 / 1390;
+  -webkit-mask: 50% 50% / contain no-repeat; mask: 50% 50% / contain no-repeat;
+}
+
+.jasmin { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+/* --- Les raccourcis --- */
+.raccourcis {
+  position: fixed; z-index: 30; left: 50%;
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  display: flex; gap: .125rem; padding: .3rem;
+  background: var(--nuit); border-radius: .75rem;
+  box-shadow: 0 .5rem 1.5rem rgba(12, 24, 66, .28);
+  transform: translate(-50%, 160%);
+  transition: transform .4s var(--sortie);
+}
+.raccourcis--visible { transform: translate(-50%, 0); }
+.raccourcis a {
+  display: flex; align-items: center; min-height: 2.75rem; padding: 0 .8rem;
+  color: #fff; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+  border-radius: .5rem; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: background-color .15s ease;
+}
+.raccourcis a[aria-current] { background: rgba(255, 255, 255, .16); }
+.raccourcis a:active { background: rgba(255, 255, 255, .26); }
+.raccourcis .raccourcis__reponse { background: var(--safran); color: var(--nuit); font-weight: 700; }
+.raccourcis .raccourcis__reponse:active { background: #ffd067; }
+.raccourcis a:focus-visible { outline-color: var(--safran); outline-offset: 1px; }
+@media (max-width: 23.99rem) { .raccourcis a { padding: 0 .55rem; font-size: .95rem; } }
 .hero__phrase { margin: 0; font-size: 1.15rem; line-height: 1.3; }
 .hero__date {
   margin: 0; font-family: var(--serif);
@@ -245,7 +316,16 @@ section[id] { scroll-margin-top: 0; }
    5. LA SOIRÉE — à la nuit tombée
    ========================================================================== */
 
-.soiree { background: var(--nuit); color: #fff; overflow: hidden; }
+.soiree {
+  color: #fff; overflow: hidden;
+  /* Quelques étoiles, semées sans répétition visible. */
+  background:
+    radial-gradient(1.5px 1.5px at 22% 30%, #fff, transparent), radial-gradient(1px 1px at 68% 18%, #cfe0ff, transparent),
+    radial-gradient(1px 1px at 41% 64%, #cfe0ff, transparent), radial-gradient(1.5px 1.5px at 87% 47%, #ffe1a0, transparent),
+    radial-gradient(1px 1px at 8% 78%, #fff, transparent), radial-gradient(1px 1px at 55% 88%, #fff, transparent),
+    linear-gradient(var(--nuit), var(--nuit));
+  background-size: 19rem 17rem, 23rem 19rem, 17rem 21rem, 29rem 25rem, 21rem 23rem, 25rem 18rem, auto;
+}
 .soiree__corps {
   max-width: 72rem; margin: 0 auto; padding: 4rem var(--marge) 0;
   display: grid; gap: 3rem;
@@ -264,7 +344,17 @@ section[id] { scroll-margin-top: 0; }
 
 /* La porte de la surprise repose sur le bas de la section, son seuil au sol.
    Fermée, puis à peine entrouverte quand on arrive dessus. */
-.porte--surprise { --porte-h: min(25rem, 100vw); justify-self: center; }
+.surprise { display: grid; justify-items: center; gap: 1.25rem; }
+.surprise__texte {
+  margin: 0; min-height: 2.6em; display: grid; place-items: end center;
+  font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; text-align: center; color: #fff;
+}
+button.porte {
+  padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+button.porte:disabled { cursor: default; }
+.porte--surprise { --porte-h: min(25rem, 100vw); }
 .porte--surprise .porte__ouverture { background: linear-gradient(180deg, #ffd879, #fff1cc); }
 .porte--surprise .porte__vantail { animation: none; transition: transform 1.4s var(--traversee) .25s; }
 .porte--surprise .porte__vantail--g { transform: rotateY(0); }
@@ -272,6 +362,10 @@ section[id] { scroll-margin-top: 0; }
 .porte--surprise.anim { opacity: 1; transform: none; transition: none; }
 .porte--surprise.anim--visible .porte__vantail--g { transform: rotateY(-24deg); }
 .porte--surprise.anim--visible .porte__vantail--d { transform: rotateY(24deg) translateX(-100%) scaleX(-1); }
+/* On a frappé : elle s'ouvre un peu plus, vite, puis se referme. */
+.porte--surprise.porte--frappee .porte__vantail { transition: transform .5s var(--sortie) .18s; }
+.porte--surprise.porte--frappee .porte__vantail--g { transform: rotateY(-58deg); }
+.porte--surprise.porte--frappee .porte__vantail--d { transform: rotateY(58deg) translateX(-100%) scaleX(-1); }
 
 /* ==========================================================================
    6. GALERIE — les photos entières, calées sur une même hauteur de rangée
@@ -289,7 +383,14 @@ section[id] { scroll-margin-top: 0; }
 @media (hover: hover) and (pointer: fine) {
   .galerie__vignette:hover img { transform: scale(1.04); }
 }
-.lightbox { background: rgba(10, 20, 56, .96); overscroll-behavior: contain; }
+/* L'arc de départ reste visible : une photo entièrement masquée ne serait
+   jamais détectée à l'écran. */
+.galerie--arches .galerie__vignette {
+  clip-path: inset(9% 16% 0% 16% round 999px 999px 0px 0px);
+  transition: clip-path 1.1s var(--traversee);
+}
+.galerie--arches .galerie__vignette--ouverte { clip-path: inset(0% 0% 0% 0% round 4px 4px 4px 4px); }
+.lightbox { background: rgba(10, 20, 56, .96); overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
 
 /* ==========================================================================
    7. RÉPONSE — le formulaire
@@ -339,6 +440,18 @@ section[id] { scroll-margin-top: 0; }
 .choix label::after { content: ""; position: absolute; inset: 0; }
 .choix:has(input:checked) { background: #e4ecfb; border-color: var(--bleu); }
 
+.compteur { display: flex; gap: .5rem; max-width: 14rem; }
+.champ .compteur input { text-align: center; font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
+.compteur input::-webkit-inner-spin-button { display: none; }
+.compteur button {
+  flex: none; width: 3rem; height: 3rem; font: 700 1.5rem/1 var(--sans); cursor: pointer;
+  color: var(--bleu); background: #e4ecfb; border: 1.5px solid var(--bleu); border-radius: .375rem;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: transform .14s var(--sortie), opacity .15s ease;
+}
+.compteur button:active { transform: scale(.95); }
+.compteur button:disabled { opacity: .4; cursor: default; }
+
 .voyage__intertitre {
   border-top: 1px solid var(--filet);
   font-family: var(--serif); font-size: 1.75rem; font-weight: 400; color: var(--bleu);
@@ -355,12 +468,27 @@ section[id] { scroll-margin-top: 0; }
 .contacts a { margin: 0 1rem 0 0; display: inline-block; padding: .5rem 0; font-weight: 700; }
 
 .pied { background: var(--bleu); color: #fff; padding: 0; text-align: center; }
-/* Le soubassement de faïence des patios. */
-.pied::before {
-  content: ""; display: block; height: 12rem;
-  background: url("../images/carreau.svg") 50% 0 / 6rem 6rem;
+/* Le soubassement de faïence des patios. Un simple fond, que js/tunis.js
+   remplace par de vrais carreaux qui se retournent. */
+.faiences {
+  height: 192px; overflow: hidden;
+  background: url("../images/carreau.svg") 50% 0 / 96px 96px;
 }
+.faiences--pret { display: grid; justify-content: center; background: var(--nuit); }
+.faience { width: 96px; height: 96px; perspective: 24rem; }
+.faience i {
+  display: block; width: 100%; height: 100%; position: relative; pointer-events: none;
+  transform-style: preserve-3d; transition: transform .7s var(--sortie);
+}
+.faience i::before, .faience i::after {
+  content: ""; position: absolute; inset: 0;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  background: url("../images/carreau.svg") 0 0 / 100% 100%;
+}
+.faience i::after { background-image: url("../images/carreau-envers.svg"); transform: rotateY(180deg); }
+.faience--envers i { transform: rotateY(180deg); }
 .pied__noms { font-size: clamp(2.5rem, 11vw, 4.5rem); line-height: 1.15; padding: 3rem var(--marge) 0; }
+.pied__arabe { width: min(48vw, 14rem); margin: 1rem auto; background: var(--safran); }
 .pied__date {
   margin: .25rem 0 0; padding: 0 var(--marge) max(3.5rem, env(safe-area-inset-bottom));
   font-size: 1.125rem; letter-spacing: 0; text-transform: none; opacity: 1; color: #dbe5fb;
@@ -411,6 +539,7 @@ section[id] { scroll-margin-top: 0; }
 
 @media (min-width: 60rem) {
   .histoire__corps, .reponse__corps { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; }
+  .formulaire { align-self: start; }   /* la carte se replie sur le message une fois la réponse envoyée */
   .histoire__texte { max-width: 36ch; }
 
   #lieu { grid-template-columns: 1fr 2fr; gap: 2.5rem 4rem; }
@@ -418,7 +547,8 @@ section[id] { scroll-margin-top: 0; }
   .carte, .carte iframe { height: 100%; min-height: 26rem; }
 
   .soiree__corps { grid-template-columns: 1fr auto; gap: 4rem; }
-  .porte--surprise { --porte-h: 30rem; grid-area: auto; align-self: end; margin-right: 3rem; }
+  .porte--surprise { --porte-h: 30rem; grid-area: auto; }
+  .surprise { align-self: end; margin-right: 3rem; }
   .timeline { padding-bottom: 4rem; }
 
   .reponse__intro { position: sticky; top: 3rem; align-self: start; }
@@ -439,7 +569,9 @@ section[id] { scroll-margin-top: 0; }
 
 @media print {
   .hero { background: none; padding: 0; }
-  .porte, .fils, .pied::before { display: none !important; }
+  .porte, .fils, .faiences, .raccourcis, .surprise, .hero__voile-nuit, .hero__arabe { display: none !important; }
+  .passage--actif, .passage--actif .hero { height: auto; position: static; }
+  .passage--actif ~ main { margin-top: 0; border-radius: 0; }
   .hero__esperluette { border: 0; background: none; margin: 0; }
   .soiree, .pied { background: none; color: var(--nuit); }
   .soiree .titre-section, .jalon__heure, .jalon__corps p, .hero__date, .pied__date { color: var(--nuit); }

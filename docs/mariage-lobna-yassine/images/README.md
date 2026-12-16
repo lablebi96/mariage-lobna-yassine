@@ -7,7 +7,7 @@ Placez simplement vos fichiers **dans ce dossier**, puis déclarez-les dans
 
 | Fichier        | Rôle                                   | Format conseillé          |
 |----------------|----------------------------------------|---------------------------|
-| `porte.jpg`    | Photo visible par la porte ouverte     | **1067 × 1600 px**, portrait, sujet centré |
+| `porte.jpg`    | Photo visible par la porte ouverte     | **1280 × 1920 px**, portrait, sujet centré |
 | `photo-5.jpg` … `photo-10.jpg` | Galerie                | **1400 px** sur le grand côté |
 
 Les noms ne sont pas imposés : ils sont listés dans `config.js`, changez-les

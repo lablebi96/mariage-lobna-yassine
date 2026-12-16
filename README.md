@@ -279,6 +279,8 @@ redémarrer de ce côté.
         ├── css/tunis.css      l'habillage de la page publique (la porte, les faïences)
         ├── js/config.js       ← le fichier de la page publique
         ├── js/main.js         la logique (partagée : compte à rebours, galerie, RSVP)
+        ├── js/tunis.js        les effets de la page publique (la traversée, le jasmin…)
+        ├── mariage.ics        le fichier du bouton « Ajouter à mon agenda »
         ├── images/            vos photos (servent aux deux pages)
         └── civil-2026-lhay/       DÉSACTIVÉE : rangée dans archives/ (voir §0)
             ├── index.html             PAGE DES PROCHES — la mairie
@@ -320,14 +322,25 @@ page civile.
 ### L'habillage de la page publique : la porte ouverte
 
 Une porte cloutée tunisienne s'ouvre au chargement sur la photo d'accueil.
-Tout est dans `css/tunis.css`, chargé après `style.css` et par cette page
-seulement. Les dessins sont trois SVG du dossier `images/` :
+En défilant, l'invité la franchit : la photo remplit l'écran et vos prénoms
+s'y écrivent en arabe. Tout est dans `css/tunis.css` et `js/tunis.js`, chargés
+par cette page seulement. Les dessins sont des SVG du dossier `images/` :
 `porte-vantail.svg` (un battant, l'autre est son miroir), `porte-cadre.svg`
-et `carreau.svg` (la faïence du pied de page).
+`carreau.svg` et `carreau-envers.svg` (les deux faces des faïences du pied de
+page) et `prenoms-arabes.svg` (vos prénoms en arabe).
+
+Dans `js/config.js` :
+
+- `couple.prenomsArabes` : le dessin des prénoms en arabe ; `""` les retire ;
+- `surprise` : ce que répond la porte quand un invité y frappe ;
+- `calendrier` : le fichier d'agenda. **`mariage.ics` a sa propre copie de la
+  date, de l'heure et du lieu** : s'ils changent, corrigez-le aussi. L'heure y
+  est en temps universel (19h30 à Tunis = `183000Z`).
 
 Les couleurs se changent dans `js/config.js` → `palette`, sauf celles des
 dessins, qui sont dans les SVG. Avec « mouvement réduit » activé, la porte
-est ouverte d'emblée.
+est ouverte d'emblée et rien ne bouge ; couché, un téléphone garde aussi
+l'accueil ordinaire, faute de hauteur.
 
 ### L'habillage festif du hero (page civile uniquement)
 

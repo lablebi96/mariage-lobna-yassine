@@ -368,6 +368,23 @@
     $("lightbox-prec").addEventListener("click", function () { montrer(indexCourant - 1); });
     $("lightbox-suiv").addEventListener("click", function () { montrer(indexCourant + 1); });
 
+    /* Au doigt, on glisse d'une photo à l'autre. À deux doigts c'est un zoom :
+       on n'y touche pas. */
+    var glisse = null;
+    boite.addEventListener("touchstart", function (e) {
+      glisse = e.touches.length === 1
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    boite.addEventListener("touchend", function (e) {
+      if (!glisse) { return; }
+      var dx = e.changedTouches[0].clientX - glisse.x;
+      var dy = e.changedTouches[0].clientY - glisse.y;
+      glisse = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        montrer(indexCourant + (dx < 0 ? 1 : -1));
+      }
+    });
+
     /* Un clic sur le fond (et pas sur l'image ou un bouton) ferme. */
     boite.addEventListener("click", function (e) { if (e.target === boite) { fermer(); } });
 
@@ -694,6 +711,8 @@
             "ok"
           );
           form.appendChild(etat);
+          /* Prévient la page, qui peut saluer la réponse à sa façon. */
+          document.dispatchEvent(new CustomEvent("rsvp:envoye", { detail: { vient: vient } }));
         })
         .catch(function (err) {
           /* Seul cas réellement détectable : l'échec réseau.
