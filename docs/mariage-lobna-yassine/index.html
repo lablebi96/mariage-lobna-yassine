@@ -171,6 +171,77 @@
         <p class="champ__aide">Sans vous compter : 0 si vous venez seul·e.</p>
       </div>
 
+      <!-- Questions de voyage : affichées seulement si config.rsvp.voyage
+           est vrai ET que l'invité vient (page de Tunis, invités d'Europe). -->
+      <div id="champs-voyage" hidden>
+        <h3 class="voyage__intertitre">Votre voyage</h3>
+
+        <div class="champ">
+          <label for="accompagnants-noms">Prénom et nom de chaque accompagnant <span class="facultatif">(facultatif)</span></label>
+          <textarea id="accompagnants-noms" name="accompagnantsNoms" rows="2"
+                    placeholder="Ex. Sarah Martin, Léo Martin (8 ans)"></textarea>
+          <p class="champ__aide">Indiquez l'âge des enfants : cela nous aide à répartir les chambres.</p>
+        </div>
+
+        <div class="champ">
+          <label for="ville-depart">Vous partez de <span class="requis" aria-hidden="true">*</span></label>
+          <input type="text" id="ville-depart" name="villeDepart" autocomplete="address-level2"
+                 placeholder="Ex. Paris, Bruxelles, Toulouse…">
+        </div>
+
+        <div class="champs-duo">
+          <div class="champ">
+            <label for="telephone">Téléphone / WhatsApp <span class="requis" aria-hidden="true">*</span></label>
+            <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel"
+                   placeholder="+33 6 12 34 56 78">
+          </div>
+          <div class="champ">
+            <label for="email">E-mail <span class="facultatif">(facultatif)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email">
+          </div>
+        </div>
+
+        <fieldset class="champ champ--choix">
+          <legend id="logement-question">Logement <span class="requis" aria-hidden="true">*</span></legend>
+          <div class="choix">
+            <input type="radio" id="logement-oui" name="logement" value="Oui">
+            <label for="logement-oui" id="logement-oui-label">Oui, je souhaite être logé·e</label>
+          </div>
+          <div class="choix">
+            <input type="radio" id="logement-non" name="logement" value="Non">
+            <label for="logement-non">Non, je m'organise de mon côté</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="champ champ--choix">
+          <legend id="transport-question">Transport <span class="requis" aria-hidden="true">*</span></legend>
+          <div class="choix">
+            <input type="radio" id="transport-oui" name="transport" value="Oui">
+            <label for="transport-oui">Oui, merci</label>
+          </div>
+          <div class="choix">
+            <input type="radio" id="transport-non" name="transport" value="Non">
+            <label for="transport-non">Non, j'aurai mon propre moyen</label>
+          </div>
+        </fieldset>
+
+        <div class="champs-duo">
+          <div class="champ">
+            <label for="arrivee">Arrivée en Tunisie <span class="facultatif">(si connue)</span></label>
+            <input type="date" id="arrivee" name="arrivee">
+          </div>
+          <div class="champ">
+            <label for="depart">Départ de Tunisie <span class="facultatif">(si connu)</span></label>
+            <input type="date" id="depart" name="depart">
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="vols">Vols <span class="facultatif">(facultatif, si déjà réservés)</span></label>
+          <input type="text" id="vols" name="vols" placeholder="Ex. TU 723, jeudi 25 mars, arrivée 14h10">
+        </div>
+      </div>
+
       <div class="champ" id="champ-regime" hidden>
         <label for="regime">Préférences repas ou allergies <span class="facultatif">(facultatif)</span></label>
         <textarea id="regime" name="regime" rows="2"

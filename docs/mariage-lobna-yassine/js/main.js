@@ -404,8 +404,11 @@
         lien.className = "carte-info__lien";
         lien.href = bloc.lienUrl;
         lien.textContent = bloc.lienTexte;
-        lien.target = "_blank";
-        lien.rel = "noopener";
+        /* Une ancre de la page (« #rsvp ») s'ouvre sur place. */
+        if (bloc.lienUrl.charAt(0) !== "#") {
+          lien.target = "_blank";
+          lien.rel = "noopener";
+        }
         article.appendChild(lien);
       }
 
@@ -436,8 +439,9 @@
      Deux modes, pilotés par config.rsvp.actif :
        · true  → le formulaire s'affiche et part vers le script Google ;
        · false → le formulaire disparaît, remplacé par rsvp.message.
-     C'est le second cas sur la page publique : seule la célébration civile
-     appelle une réponse, et un formulaire inutile n'y ferait qu'égarer.
+     Avec config.rsvp.voyage (page de Tunis), le formulaire s'enrichit des
+     questions logistiques des invités venant d'Europe : logement du jeudi
+     au samedi, transport du vendredi, dates et vols.
      ====================================================================== */
 
   (function rsvp() {
@@ -467,11 +471,34 @@
     var champAccompagnants = $("champ-accompagnants");
     var champRegime = $("champ-regime");
 
+    /* --- Bloc « voyage » (page de Tunis, invités venant d'Europe) ------
+       Logement, transport, dates : n'existe que si config.rsvp.voyage est
+       renseigné ET que le bloc est présent dans le HTML. La page civile n'a
+       ni l'un ni l'autre, et se comporte exactement comme avant. */
+    var V = (R.voyage && typeof R.voyage === "object") ? R.voyage : null;
+    var champsVoyage = V ? $("champs-voyage") : null;
+    if (champsVoyage) {
+      var ecrireLegende = function (id, texte) {
+        var el = $(id);
+        if (!el || !rempli(texte)) { return; }
+        el.firstChild.textContent = texte + " ";   /* garde l'astérisque */
+      };
+      ecrireLegende("logement-question", V.logementQuestion);
+      ecrireLegende("transport-question", V.transportQuestion);
+      if (rempli(V.libelleAccompagnants)) {
+        var lab = champAccompagnants && champAccompagnants.querySelector("label");
+        if (lab) { lab.textContent = V.libelleAccompagnants; }
+      }
+      if (rempli(V.boutonTexte)) { bouton.textContent = V.boutonTexte; }
+    }
+    var texteBouton = bouton ? bouton.textContent : "";
+
     /* --- Accompagnants et repas n'ont de sens que si l'invité vient --- */
     function majPresence() {
       var vient = $("presence-oui").checked;
       champAccompagnants.hidden = !vient;
       champRegime.hidden = !vient;
+      if (champsVoyage) { champsVoyage.hidden = !vient; }
     }
     $("presence-oui").addEventListener("change", majPresence);
     $("presence-non").addEventListener("change", majPresence);
@@ -491,9 +518,20 @@
         "Présence : " + d.presence,
         "Personnes m'accompagnant : " + d.accompagnants,
         "Total (moi compris) : " + d.total,
-        "Repas / allergies : " + d.regime,
+        "Repas / allergies : " + d.regime
+      ].concat(d.formulaire === "voyage" ? [
+        "Accompagnants : " + d.accompagnantsNoms,
+        "Départ de : " + d.villeDepart,
+        "Téléphone : " + d.telephone,
+        "E-mail : " + d.email,
+        "Logement (appartement) : " + d.logement,
+        "Transport vendredi : " + d.transport,
+        "Arrivée : " + d.arrivee,
+        "Départ : " + d.depart,
+        "Vols : " + d.vols
+      ] : []).concat([
         "Message : " + d.message
-      ].join("\n");
+      ]).join("\n");
       return "mailto:" + R.emailSecours
         + "?subject=" + encodeURIComponent("RSVP — " + d.prenom + " " + d.nom)
         + "&body=" + encodeURIComponent(corps);
@@ -524,8 +562,8 @@
       var nom = $("nom");
       var presenceChoisie = form.querySelector('input[name="presence"]:checked');
 
-      prenom.parentElement.classList.remove("champ--erreur");
-      nom.parentElement.classList.remove("champ--erreur");
+      Array.prototype.forEach.call(form.querySelectorAll(".champ--erreur"),
+        function (el) { el.classList.remove("champ--erreur"); });
 
       if (!rempli(prenom.value)) { return manque(prenom, "Merci d'indiquer votre prénom."); }
       if (!rempli(nom.value))    { return manque(nom, "Merci d'indiquer votre nom."); }
@@ -536,6 +574,38 @@
       }
 
       var vient = presenceChoisie.value === "Oui";
+
+      /* Questions de voyage : obligatoires seulement pour qui vient. */
+      var voyage = !!champsVoyage;
+      var logementChoisi = null, transportChoisi = null;
+      if (voyage && vient) {
+        if (!rempli($("ville-depart").value)) {
+          return manque($("ville-depart"), "Merci d'indiquer votre ville de départ.");
+        }
+        if (!rempli($("telephone").value)) {
+          return manque($("telephone"), "Merci d'indiquer un numéro pour vous joindre (WhatsApp de préférence).");
+        }
+        var mail = $("email").value.trim();
+        if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+          return manque($("email"), "Cette adresse e-mail semble incomplète.");
+        }
+        logementChoisi = form.querySelector('input[name="logement"]:checked');
+        if (!logementChoisi) {
+          afficherEtat("Merci d'indiquer si vous souhaitez être logé·e.", "erreur");
+          $("logement-oui").focus();
+          return;
+        }
+        transportChoisi = form.querySelector('input[name="transport"]:checked');
+        if (!transportChoisi) {
+          afficherEtat("Merci d'indiquer si vous souhaitez profiter du transport.", "erreur");
+          $("transport-oui").focus();
+          return;
+        }
+        var arr = $("arrivee").value, dep = $("depart").value;
+        if (arr && dep && dep < arr) {
+          return manque($("depart"), "La date de départ précède la date d'arrivée.");
+        }
+      }
 
       /* Le formulaire demande les accompagnants ; le tableau reçoit aussi le
          total, seul chiffre utile pour compter les chaises. */
@@ -555,6 +625,20 @@
         regime:        vient ? $("regime").value.trim() : "",
         message:       $("message").value.trim()
       };
+
+      if (voyage) {
+        var val = function (id) { return vient ? $(id).value.trim() : ""; };
+        donnees.formulaire       = "voyage";
+        donnees.accompagnantsNoms = accompagnants > 0 ? val("accompagnants-noms") : "";
+        donnees.villeDepart      = val("ville-depart");
+        donnees.telephone        = val("telephone");
+        donnees.email            = val("email");
+        donnees.logement         = logementChoisi ? logementChoisi.value : "";
+        donnees.transport        = transportChoisi ? transportChoisi.value : "";
+        donnees.arrivee          = val("arrivee");
+        donnees.depart           = val("depart");
+        donnees.vols             = val("vols");
+      }
 
       /* Piège à robots : rempli = automate. On fait mine d'accepter. */
       if (rempli($("site").value)) {
@@ -595,7 +679,9 @@
                 + (accompagnants > 0
                     ? " pour " + donnees.total + " personnes."
                     : ".")
-                + " Nous avons hâte."
+                + (voyage
+                    ? " Nous revenons vers vous pour le logement et le transport."
+                    : " Nous avons hâte.")
               : "Merci pour votre réponse. Vous nous manquerez.",
             "ok"
           );
@@ -606,7 +692,7 @@
              Les champs sont conservés — un message tapé ne doit pas être perdu. */
           console.error("Envoi RSVP impossible :", err);
           bouton.disabled = false;
-          bouton.textContent = "Confirmer ma présence";
+          bouton.textContent = texteBouton;
           proposerMailto(donnees,
             "L'envoi a échoué : vérifiez votre connexion et réessayez.");
         });

@@ -364,6 +364,9 @@ a { color: var(--dore); }
 
 .champ input[type="text"],
 .champ input[type="number"],
+.champ input[type="tel"],
+.champ input[type="email"],
+.champ input[type="date"],
 .champ textarea {
   width: 100%;
   padding: .8rem .9rem;
@@ -390,6 +393,17 @@ a { color: var(--dore); }
   font-size: .88rem; font-style: italic; color: var(--encre-doux);
 }
 .champ textarea { resize: vertical; }
+
+/* Bloc « voyage » (page de Tunis) : un intertitre discret sépare les
+   questions logistiques — logement, transport — de la simple présence. */
+.voyage__intertitre {
+  margin: 2rem 0 1rem; padding-top: 1.25rem;
+  border-top: 1px solid rgba(184,147,90,.35);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.2rem; font-weight: 500; color: var(--encre);
+}
+.champs-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+@media (max-width: 420px) { .champs-duo { grid-template-columns: 1fr; } }
 
 .champ--choix { border: 0; margin: 0 0 1.35rem; padding: 0; }
 .choix { display: flex; align-items: center; gap: .6rem; margin-bottom: .4rem; }

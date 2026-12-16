@@ -44,8 +44,9 @@ window.MARIAGE_CONFIG = {
   /* Phrase au-dessus des prénoms, tout en haut de la page. */
   surTitre: "Nous nous marions",
 
-  /* Le bouton du grand écran d'accueil. Cette page n'attend aucune réponse :
-     il invite simplement à faire défiler. texte: "" supprime le bouton. */
+  /* Le bouton du grand écran d'accueil : il invite à faire défiler. (Le
+     formulaire, réservé aux invités venant d'Europe, est plus bas.)
+     texte: "" supprime le bouton. */
   heroBouton: {
     texte: "Découvrir",
     ancre: "#lieu"
@@ -107,18 +108,44 @@ window.MARIAGE_CONFIG = {
      Laisser "" pour un fond dégradé uni. */
   photoAccueil: "couple.jpg",
 
-  /* --- 7. RSVP ---------------------------------------------------------
-     Sur CETTE page, aucune réponse n'est demandée : la confirmation de
-     présence ne concerne que la cérémonie civile en France. actif: false
-     remplace donc le formulaire par le texte ci-dessous.
-     (Le formulaire, lui, vit dans civil-2026-lhay/config.js.)
+  /* --- 7. RSVP — INVITÉS VENANT D'EUROPE ---------------------------
+     Ce formulaire sert à organiser l'accueil des invités qui viennent
+     d'Europe : appartements loués du jeudi 25 au samedi 27 mars, et
+     aller-retour vers la salle le vendredi soir. Les invités de Tunisie
+     n'ont rien à remplir — c'est écrit en tête de section.
+
+     Les réponses arrivent dans le même Google Sheet que la mairie, dans
+     un onglet à part : « Tunisie — Europe » (voir apps-script/Code.gs).
+     ⚠ Le script Google doit avoir été mis à jour ET redéployé (nouvelle
+     version), sinon les colonnes logement / transport sont perdues.
      -------------------------------------------------------------------- */
   rsvp: {
-    actif: false,
-    titre: "Nous comptons sur vous",
-    message: "Il n'y a rien à remplir ici : votre invitation vous parviendra, " +
-             "avec tous les détails pratiques, bien avant le mois de mars. " +
-             "D'ici là, notez la date — et écrivez-nous pour la moindre question."
+    actif: true,
+    titre: "Vous venez d'Europe ?",
+
+    endpoint: "https://script.google.com/macros/s/AKfycbwDrco6-LqiB7I2Ir87Ip70QxDCYWiGT7uuJ3JqArfcKkBGK6enO5xiU051lekuwQZK/exec",
+    emailSecours: "yassouna.rouis@gmail.com",
+
+    // [À CONFIRMER] la date limite : assez tôt pour réserver les appartements.
+    dateLimite: "Nous nous occupons de votre logement et de vos trajets le " +
+                "soir de la fête. Pour réserver les appartements à temps, " +
+                "merci de nous répondre avant le 31 janvier 2027 — une " +
+                "réponse par foyer suffit.",
+
+    note: "Ce formulaire concerne uniquement les invités qui font le voyage " +
+          "depuis l'Europe. Vous vivez en Tunisie ? Il n'y a rien à remplir : " +
+          "nous avons hâte de vous retrouver le 26 mars.",
+
+    evenement: "Tunisie — 26 mars 2027",
+
+    /* Questions logistiques (logement, transport, dates, vols).
+       Supprimer ce bloc revient au formulaire simple. */
+    voyage: {
+      libelleAccompagnants: "Personnes voyageant avec vous",
+      logementQuestion: "Souhaitez-vous être logé·e dans l'un de nos appartements, du jeudi 25 au samedi 27 mars ?",
+      transportQuestion: "Souhaitez-vous profiter du transport aller-retour vers la salle, le vendredi soir ?",
+      boutonTexte: "Envoyer ma réponse"
+    }
   },
 
   /* --- 8. INFOS PRATIQUES ---------------------------------------------
@@ -126,8 +153,20 @@ window.MARIAGE_CONFIG = {
      -------------------------------------------------------------------- */
   infos: {
     dressCode:   { titre: "Dress code",   texte: "[À COMPLÉTER] Tenue de soirée. Évitez le blanc." },
-    hebergement: { titre: "Hébergement",  texte: "[À COMPLÉTER] Hôtel ⭑⭑⭑ à 10 min, tarif négocié avec le code MARIAGE." },
-    transport:   { titre: "Transport",    texte: "[À COMPLÉTER] Navette au départ du centre-ville à 14h15." },
+    hebergement: {
+      titre: "Hébergement",
+      texte: "Vous venez d'Europe ? Nous louons des appartements pour vous " +
+             "accueillir du jeudi 25 au samedi 27 mars.",
+      lienTexte: "Je réponds au formulaire",
+      lienUrl: "#rsvp"
+    },
+    transport: {
+      titre: "Transport",
+      texte: "Le vendredi soir, nous organisons l'aller-retour entre les " +
+             "appartements et la salle : pas besoin de voiture ni de taxi.",
+      lienTexte: "Je réponds au formulaire",
+      lienUrl: "#rsvp"
+    },
     contact:     { titre: "Une question ?", texte: "[À COMPLÉTER] Écrivez-nous, nous répondons vite." }
   },
 

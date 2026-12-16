@@ -15,7 +15,7 @@ le même style et la même identité, mais pas le même public.
 | **Ce qu'elle annonce** | la célébration en Tunisie, **26 mars 2027** | la cérémonie civile à L'Haÿ-les-Roses, **octobre 2026** |
 | **Adresse** | `https://www.sayloby.com/mariage-lobna-yassine/` | `https://www.sayloby.com/mariage-lobna-yassine/civil-2026-lhay/` |
 | **Qui la reçoit** | tous les invités | seulement le cercle très proche |
-| **Formulaire de réponse** | aucun — juste un mot | **oui**, c'est là que tout se joue |
+| **Formulaire de réponse** | **oui, pour les invités venant d'Europe** (logement + transport) | **oui**, c'est là que tout se joue |
 | **Fichier à remplir** | `docs/mariage-lobna-yassine/js/config.js` | `docs/mariage-lobna-yassine/civil-2026-lhay/config.js` |
 
 **La page des proches n'est liée depuis nulle part.** Aucun lien n'y mène,
@@ -28,9 +28,12 @@ sente oublié : les invités de mars ne voient jamais l'existence d'octobre.
 > part de public (un groupe WhatsApp large, un réseau social). Envoyez-le en
 > message direct.
 
-**La confirmation de présence ne concerne que la mairie.** C'est écrit noir sur
-blanc sous le formulaire : la célébration tunisienne fera l'objet d'une
-invitation à part.
+**Deux formulaires, deux publics.** Sur la page des proches, la confirmation
+ne concerne que la mairie. Sur la page publique, le formulaire « Vous venez
+d'Europe ? » sert à organiser l'accueil des invités qui font le voyage :
+appartements loués du **jeudi 25 au samedi 27 mars 2027**, et aller-retour
+vers la salle le **vendredi soir**. Les invités vivant en Tunisie n'ont rien
+à remplir — c'est écrit sous le formulaire.
 
 ---
 
@@ -136,6 +139,20 @@ rappelle déjà, sous la forme `37 / 80 places`.
    dans **`docs/mariage-lobna-yassine/civil-2026-lhay/config.js`** →
    `rsvp.endpoint`. *(C'est bien le fichier de la page des proches : la page
    publique n'a pas de formulaire.)*
+
+**Le formulaire « Europe » de la page publique** utilise la même URL
+(`js/config.js` → `rsvp.endpoint`). Ses réponses arrivent dans un onglet à
+part, **« Tunisie — Europe »**, avec les colonnes :
+
+```
+Horodatage | Prénom | Nom | Présence | Accompagnants | Total | Noms des accompagnants |
+Ville de départ | Téléphone | E-mail | Logement (appart. jeu→sam) | Transport vendredi |
+Arrivée | Départ | Vols | Repas / allergies | Message
+```
+
+Chaque e-mail de notification rappelle les trois chiffres utiles : personnes
+attendues, **personnes à loger**, **personnes à transporter**. La fonction
+`testerEnregistrementVoyage` permet de tester depuis l'éditeur Apps Script.
 
 **Vérifiez tout de suite :** envoyez une réponse depuis le site. Une ligne
 doit apparaître dans le Sheet et un e-mail arriver.
