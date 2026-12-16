@@ -481,8 +481,8 @@
 
     /* --- Bloc « voyage » (page de Tunis, invités venant d'Europe) ------
        Logement, transport, dates : n'existe que si config.rsvp.voyage est
-       renseigné ET que le bloc est présent dans le HTML. La page civile n'a
-       ni l'un ni l'autre, et se comporte exactement comme avant. */
+       renseigné ET que le bloc est présent dans le HTML. Sans l'un ou
+       l'autre, le formulaire reste celui de la simple présence. */
     var V = (R.voyage && typeof R.voyage === "object") ? R.voyage : null;
     var champsVoyage = V ? $("champs-voyage") : null;
     if (champsVoyage) {

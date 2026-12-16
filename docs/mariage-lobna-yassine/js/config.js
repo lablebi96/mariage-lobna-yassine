@@ -12,10 +12,6 @@
    - Après modification : enregistrer le fichier, puis rafraîchir la page.
    ========================================================================== */
 
-/* ⚠ Ce fichier ne concerne QUE la page publique (la célébration en Tunisie).
-   La cérémonie civile à L'Haÿ-les-Roses a sa propre page et son propre
-   fichier :  civil-2026-lhay/config.js                                    */
-
 window.MARIAGE_CONFIG = {
 
   /* --- 1. LE COUPLE -------------------------------------------------- */
@@ -111,8 +107,8 @@ window.MARIAGE_CONFIG = {
      aller-retour vers la salle le vendredi soir. Les invités de Tunisie
      n'ont rien à remplir — c'est écrit en tête de section.
 
-     Les réponses arrivent dans le même Google Sheet que la mairie, dans
-     un onglet à part : « Tunisie — Europe » (voir apps-script/Code.gs).
+     Les réponses arrivent dans le Google Sheet, onglet « Tunisie — Europe »
+     (voir apps-script/Code.gs).
      ⚠ Le script Google doit avoir été mis à jour ET redéployé (nouvelle
      version), sinon les colonnes logement / transport sont perdues.
      -------------------------------------------------------------------- */
