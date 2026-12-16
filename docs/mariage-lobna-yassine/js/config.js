@@ -91,15 +91,17 @@ window.MARIAGE_CONFIG = {
      Laisser la liste vide ([]) masque la section.
      -------------------------------------------------------------------- */
   galerie: [
-    { fichier: "photo-1.jpg", alt: "Lobna et Yassine devant la tour Eiffel, à Paris" },
-    { fichier: "photo-2.jpg", alt: "Main dans la main dans une ruelle de La Valette, le soir" },
-    { fichier: "photo-3.jpg", alt: "Lobna et Yassine devant la gare centrale d'Amsterdam" },
-    { fichier: "photo-4.jpg", alt: "Lobna et Yassine à l'entrée de la course Hyrox, à Gand" }
+    { fichier: "photo-5.jpg", alt: "Lobna et Yassine rient sous un parapluie transparent, devant la tour Eiffel" },
+    { fichier: "photo-6.jpg", alt: "Front contre front sous le pont de Bir-Hakeim, à Paris" },
+    { fichier: "photo-7.jpg", alt: "Lobna ajuste la cravate de Yassine, au bord de la Seine" },
+    { fichier: "photo-8.jpg", alt: "Yassine fait tourner Lobna sur un pont, devant la tour Eiffel" },
+    { fichier: "photo-9.jpg", alt: "Lobna et Yassine montrent leurs alliances en riant" },
+    { fichier: "photo-10.jpg", alt: "Face à face sous une arche de pierre, la tour Eiffel au loin, en noir et blanc" }
   ],
 
-  /* Photo affichée en fond de la première page (dans images/).
-     Laisser "" pour un fond dégradé uni. */
-  photoAccueil: "couple.jpg",
+  /* Photo visible par la porte ouverte (dans images/), en portrait et bien
+     centrée. Laisser "" pour une simple lumière dorée. */
+  photoAccueil: "porte.jpg",
 
   /* --- 7. RSVP — INVITÉS VENANT D'EUROPE ---------------------------
      Ce formulaire sert à organiser l'accueil des invités qui viennent
