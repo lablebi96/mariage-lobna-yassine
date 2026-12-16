@@ -7,7 +7,7 @@
 <meta name="description" content="Toutes les informations pratiques et la confirmation de présence pour le mariage de Lobna et Yassine.">
 <!-- Page privée : envoyée par lien aux invités, elle n'a pas vocation à être trouvée dans Google. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#faf6f1">
+<meta name="theme-color" content="#1d3f9e">
 
 <!-- Icône de l'onglet : deux anneaux entrelacés. -->
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -22,8 +22,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Mada:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/porte-vantail.svg">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tunis.css">
 </head>
 <body>
 
@@ -33,33 +35,37 @@
      1. ACCUEIL
      ===================================================================== -->
 <header class="hero" id="accueil">
-  <div class="hero__fond" aria-hidden="true">
-    <img id="hero-photo" alt="" decoding="async" fetchpriority="high" hidden>
-  </div>
-  <div class="hero__voile" aria-hidden="true"></div>
+  <!-- Les deux prénoms encadrent la porte : elle est donc dans le titre, mais
+       muette pour les lecteurs d'écran, qui lisent « Lobna & Yassine ». -->
+  <h1 class="hero__noms">
+    <span class="hero__nom hero__nom--a" id="prenom-a">Lobna</span>
+    <span class="porte" aria-hidden="true">
+      <span class="porte__ouverture">
+        <img id="hero-photo" alt="" decoding="async" fetchpriority="high" hidden>
+      </span>
+      <img class="porte__cadre" src="images/porte-cadre.svg" alt="" width="520" height="690">
+      <img class="porte__vantail porte__vantail--g" src="images/porte-vantail.svg" alt="" width="200" height="620">
+      <img class="porte__vantail porte__vantail--d" src="images/porte-vantail.svg" alt="" width="200" height="620">
+    </span>
+    <span class="hero__esperluette">&amp;</span>
+    <span class="hero__nom hero__nom--b" id="prenom-b">Yassine</span>
+  </h1>
 
-  <div class="hero__contenu">
-    <p class="hero__sur-titre" id="hero-sur-titre">Nous nous marions</p>
-    <h1 class="hero__noms">
-      <span id="prenom-a">Lobna</span>
-      <span class="hero__esperluette" aria-hidden="true">&amp;</span>
-      <span id="prenom-b">Yassine</span>
-    </h1>
+  <div class="hero__annonce">
+    <p class="hero__phrase" id="hero-sur-titre">Nous nous marions</p>
     <p class="hero__date" id="hero-date"></p>
     <p class="hero__note" id="hero-date-note" hidden></p>
 
     <div class="compte-a-rebours" id="compte-a-rebours" hidden>
-      <div class="cr__bloc"><span class="cr__nombre" id="cr-jours">–</span><span class="cr__label">jours</span></div>
-      <div class="cr__bloc"><span class="cr__nombre" id="cr-heures">–</span><span class="cr__label">heures</span></div>
-      <div class="cr__bloc"><span class="cr__nombre" id="cr-minutes">–</span><span class="cr__label">minutes</span></div>
-      <div class="cr__bloc"><span class="cr__nombre" id="cr-secondes">–</span><span class="cr__label">secondes</span></div>
+      <span class="cr__bloc"><span class="cr__nombre" id="cr-jours">–</span> <span class="cr__label">jours</span></span>
+      <span class="cr__bloc"><span class="cr__nombre" id="cr-heures">–</span> <span class="cr__label">heures</span></span>
+      <span class="cr__bloc"><span class="cr__nombre" id="cr-minutes">–</span> <span class="cr__label">minutes</span></span>
+      <span class="cr__bloc"><span class="cr__nombre" id="cr-secondes">–</span> <span class="cr__label">secondes</span></span>
     </div>
     <p class="compte-a-rebours__message" id="cr-message" hidden></p>
 
     <a class="bouton bouton--clair" id="hero-bouton" href="#rsvp">Confirmer ma présence</a>
   </div>
-
-  <a class="hero__fleche" href="#contenu" aria-label="Voir la suite"><span aria-hidden="true"></span></a>
 </header>
 
 <main id="contenu">
@@ -67,18 +73,24 @@
   <!-- ===================================================================
        2. NOTRE HISTOIRE
        =================================================================== -->
-  <section class="section section--etroite anim" id="histoire" hidden>
-    <h2 class="titre-section" id="histoire-titre">Notre histoire</h2>
-    <div class="ornement" aria-hidden="true"></div>
-    <p class="texte-doux" id="histoire-texte"></p>
+  <section class="histoire" id="histoire" hidden>
+    <!-- Deux fils qui se croisent, s'éloignent, se retrouvent : le texte, dessiné. -->
+    <div class="fils anim" aria-hidden="true"><svg viewBox="0 0 1200 180" preserveAspectRatio="none" focusable="false">
+      <path class="fils__a" d="M0 30C110 30 150 130 270 130S420 20 560 20S720 158 850 158S990 98 1060 98H1200"/>
+      <path class="fils__bord" d="M0 150C110 150 150 46 270 46S420 162 560 162S720 22 850 22"/>
+      <path class="fils__b" d="M0 150C110 150 150 46 270 46S420 162 560 162S720 22 850 22S990 90 1060 90H1200"/>
+    </svg></div>
+    <div class="histoire__corps">
+      <h2 class="titre-section" id="histoire-titre">Notre histoire</h2>
+      <p class="histoire__texte" id="histoire-texte"></p>
+    </div>
   </section>
 
   <!-- ===================================================================
        3. DATE & LIEU
        =================================================================== -->
-  <section class="section anim" id="lieu">
+  <section class="section" id="lieu">
     <h2 class="titre-section">Date &amp; lieu</h2>
-    <div class="ornement" aria-hidden="true"></div>
 
     <div class="lieu__resume">
       <p class="lieu__date" id="lieu-date"></p>
@@ -107,33 +119,46 @@
   <!-- ===================================================================
        4. DÉROULEMENT DE LA JOURNÉE
        =================================================================== -->
-  <section class="section anim" id="programme" hidden>
-    <h2 class="titre-section">Le déroulement de la soirée</h2>
-    <div class="ornement" aria-hidden="true"></div>
-    <ol class="timeline" id="timeline"></ol>
+  <section class="soiree" id="programme" hidden>
+    <div class="soiree__corps">
+      <div>
+        <h2 class="titre-section">Le déroulement de la soirée</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+      <!-- La surprise : la même porte, à peine entrouverte. -->
+      <div class="porte porte--surprise anim" aria-hidden="true">
+        <span class="porte__ouverture"></span>
+        <img class="porte__cadre" src="images/porte-cadre.svg" alt="" width="520" height="690" loading="lazy">
+        <img class="porte__vantail porte__vantail--g" src="images/porte-vantail.svg" alt="" width="200" height="620" loading="lazy">
+        <img class="porte__vantail porte__vantail--d" src="images/porte-vantail.svg" alt="" width="200" height="620" loading="lazy">
+      </div>
+    </div>
   </section>
 
   <!-- ===================================================================
        5. GALERIE
        =================================================================== -->
-  <section class="section anim" id="galerie" hidden>
+  <section class="section" id="galerie" hidden>
     <h2 class="titre-section">Quelques souvenirs</h2>
-    <div class="ornement" aria-hidden="true"></div>
     <div class="galerie" id="galerie-grille"></div>
   </section>
 
   <!-- ===================================================================
        6. RSVP
        =================================================================== -->
-  <section class="section section--etroite section--accent anim" id="rsvp">
+  <section class="reponse" id="rsvp">
+   <div class="reponse__corps">
+    <div class="reponse__intro">
     <h2 class="titre-section" id="rsvp-titre">Serez-vous des nôtres ?</h2>
-    <div class="ornement" aria-hidden="true"></div>
 
     <!-- Affiché à la place du formulaire quand aucune réponse n'est attendue
          (config : rsvp.actif = false). -->
     <p class="texte-doux" id="rsvp-message" hidden></p>
 
     <p class="texte-doux" id="rsvp-limite"></p>
+
+    <p class="rsvp__note" id="rsvp-note" hidden></p>
+    </div>
 
     <form class="formulaire" id="form-rsvp" novalidate>
       <!-- Piège à robots : invisible et jamais rempli par un humain. -->
@@ -257,16 +282,14 @@
 
       <p class="form-etat" id="form-etat" role="status" aria-live="polite" hidden></p>
     </form>
-
-    <p class="rsvp__note" id="rsvp-note" hidden></p>
+   </div>
   </section>
 
   <!-- ===================================================================
        7. INFOS PRATIQUES
        =================================================================== -->
-  <section class="section anim" id="infos">
+  <section class="section" id="infos">
     <h2 class="titre-section">Bon à savoir</h2>
-    <div class="ornement" aria-hidden="true"></div>
     <div class="grille-infos" id="grille-infos"></div>
     <p class="contacts" id="contacts"></p>
   </section>

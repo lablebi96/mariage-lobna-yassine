@@ -263,7 +263,8 @@ redémarrer de ce côté.
     ├── .nojekyll              GitHub sert les fichiers tels quels
     └── mariage-lobna-yassine/
         ├── index.html         PAGE PUBLIQUE — la Tunisie
-        ├── css/style.css      tout le style (partagé par les deux pages)
+        ├── css/style.css      le style commun aux deux pages
+        ├── css/tunis.css      l'habillage de la page publique (la porte, les faïences)
         ├── js/config.js       ← le fichier de la page publique
         ├── js/main.js         la logique (partagée : compte à rebours, galerie, RSVP)
         ├── images/            vos photos (servent aux deux pages)
@@ -279,9 +280,10 @@ qu'une fois : la page des proches les charge avec `../`. Tout ce qui distingue
 les deux pages tient dans leur `config.js`. Corriger un bug, c'est le corriger
 partout.
 
-Les deux `index.html` sont volontairement identiques, aux chemins et aux
-métadonnées près. Si vous touchez à la structure de l'un, régénérez l'autre
-plutôt que de recopier à la main :
+Les deux `index.html` partagent les mêmes `id` (c'est par eux que `main.js`
+remplit la page), mais plus la même mise en page : la page publique a son
+propre habillage, décrit ci-dessous. **N'utilisez plus la commande suivante**,
+gardée pour mémoire : elle écraserait la page civile.
 
 ```bash
 cd docs/mariage-lobna-yassine
@@ -302,6 +304,18 @@ page civile.
 > et les deux lignes qui chargent `effets-festifs.css`/`.js`. Si vous
 > régénérez après ce jour, rajoutez-les à la main (ou recopiez-les depuis
 > une sauvegarde du fichier).
+
+### L'habillage de la page publique : la porte ouverte
+
+Une porte cloutée tunisienne s'ouvre au chargement sur la photo d'accueil.
+Tout est dans `css/tunis.css`, chargé après `style.css` et par cette page
+seulement. Les dessins sont trois SVG du dossier `images/` :
+`porte-vantail.svg` (un battant, l'autre est son miroir), `porte-cadre.svg`
+et `carreau.svg` (la faïence du pied de page).
+
+Les couleurs se changent dans `js/config.js` → `palette`, sauf celles des
+dessins, qui sont dans les SVG. Avec « mouvement réduit » activé, la porte
+est ouverte d'emblée.
 
 ### L'habillage festif du hero (page civile uniquement)
 

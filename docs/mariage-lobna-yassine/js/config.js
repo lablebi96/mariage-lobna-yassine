@@ -85,7 +85,7 @@ window.MARIAGE_CONFIG = {
      -------------------------------------------------------------------- */
   programme: [
     { heure: "19h30", titre: "Accueil des invités", texte: "La soirée commence à partir de 19h30." },
-    { heure: "Ensuite", titre: "C'est une surprise !", texte: "Nous n'en dirons pas plus : la suite se découvre sur place." }
+    { heure: "Ensuite", titre: "C'est une surprise !", texte: "Nous n'en dirons pas plus : la suite se découvre sur place." }
   ],
 
   /* --- 6. GALERIE PHOTOS ----------------------------------------------
@@ -118,7 +118,7 @@ window.MARIAGE_CONFIG = {
      -------------------------------------------------------------------- */
   rsvp: {
     actif: true,
-    titre: "Vous venez d'Europe ?",
+    titre: "Vous venez d'Europe ?",
 
     endpoint: "https://script.google.com/macros/s/AKfycbwDrco6-LqiB7I2Ir87Ip70QxDCYWiGT7uuJ3JqArfcKkBGK6enO5xiU051lekuwQZK/exec",
     emailSecours: "yassouna.rouis@gmail.com",
@@ -130,7 +130,7 @@ window.MARIAGE_CONFIG = {
                 "réponse par foyer suffit.",
 
     note: "Ce formulaire concerne uniquement les invités qui font le voyage " +
-          "depuis l'Europe. Vous vivez en Tunisie ? Il n'y a rien à remplir : " +
+          "depuis l'Europe. Vous vivez en Tunisie ? Il n'y a rien à remplir : " +
           "nous avons hâte de vous retrouver le 26 mars.",
 
     evenement: "Tunisie — 26 mars 2027",
@@ -139,8 +139,8 @@ window.MARIAGE_CONFIG = {
        Supprimer ce bloc revient au formulaire simple. */
     voyage: {
       libelleAccompagnants: "Personnes voyageant avec vous",
-      logementQuestion: "Souhaitez-vous être logé·e dans l'un de nos appartements, du jeudi 25 au samedi 27 mars ?",
-      transportQuestion: "Souhaitez-vous profiter du transport aller-retour vers la salle, le vendredi soir ?",
+      logementQuestion: "Souhaitez-vous être logé·e dans l'un de nos appartements, du jeudi 25 au samedi 27 mars ?",
+      transportQuestion: "Souhaitez-vous profiter du transport aller-retour vers la salle, le vendredi soir ?",
       boutonTexte: "Envoyer ma réponse"
     }
   },
@@ -152,7 +152,7 @@ window.MARIAGE_CONFIG = {
     dressCode:   { titre: "Dress code",   texte: "Classique / chic." },
     hebergement: {
       titre: "Hébergement",
-      texte: "Vous venez d'Europe ? Nous louons des appartements pour vous " +
+      texte: "Vous venez d'Europe ? Nous louons des appartements pour vous " +
              "accueillir du jeudi 25 au samedi 27 mars.",
       lienTexte: "Je réponds au formulaire",
       lienUrl: "#rsvp"
@@ -160,12 +160,12 @@ window.MARIAGE_CONFIG = {
     transport: {
       titre: "Transport",
       texte: "Le vendredi soir, nous organisons l'aller-retour entre les " +
-             "appartements et la salle : pas besoin de voiture ni de taxi.",
+             "appartements et la salle : pas besoin de voiture ni de taxi.",
       lienTexte: "Je réponds au formulaire",
       lienUrl: "#rsvp"
     },
     contact: {
-      titre: "Une question ?",
+      titre: "Une question ?",
       texte: "Écrivez-nous, nous répondons vite.",
       lienTexte: "Nous écrire sur WhatsApp",
       lienUrl: "https://wa.me/33780813250"
@@ -179,13 +179,15 @@ window.MARIAGE_CONFIG = {
   },
 
   /* --- 9. PALETTE (optionnel) -----------------------------------------
-     Modifier ces couleurs change tout le site. Format hexadécimal.
+     Les couleurs des céramiques de Nabeul et de Qallaline. Modifier ces
+     valeurs change toute la page, sauf les dessins (porte et carreaux),
+     dont les couleurs sont dans images/porte-*.svg et images/carreau.svg.
      -------------------------------------------------------------------- */
   palette: {
-    creme:  "#faf6f1",   // fond général
-    blush:  "#e3c4bd",   // rose poudré, accents doux
-    dore:   "#b8935a",   // doré, traits et boutons
-    encre:  "#3b3230",   // texte
-    sauge:  "#9aa892"    // vert doux, touches secondaires
+    chaux:  "#f7f9fc",   // blanc de chaux, fond général
+    bleu:   "#1d3f9e",   // cobalt : accueil, titres, boutons, pied de page
+    nuit:   "#12235c",   // bleu nuit : la soirée, le texte
+    azur:   "#3f8fd6",   // bleu des portes
+    safran: "#f4b731"    // jaune : lumière, formulaire
   }
 };

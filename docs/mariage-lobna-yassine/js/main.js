@@ -297,6 +297,14 @@
         if (grille.children.length === 0) { masquer(section); }
       });
 
+      /* Les proportions réelles, pour qu'une feuille de style puisse montrer
+         la photo entière. Sans effet si le CSS n'utilise pas --ratio. */
+      img.addEventListener("load", function () {
+        if (img.naturalHeight) {
+          bouton.style.setProperty("--ratio", (img.naturalWidth / img.naturalHeight).toFixed(3));
+        }
+      });
+
       img.src = DOSSIER_IMAGES + photo.fichier;
 
       bouton.appendChild(img);
