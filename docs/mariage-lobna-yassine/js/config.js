@@ -164,12 +164,17 @@ window.MARIAGE_CONFIG = {
       lienTexte: "Je réponds au formulaire",
       lienUrl: "#rsvp"
     },
-    contact:     { titre: "Une question ?", texte: "Écrivez-nous, nous répondons vite." }
+    contact: {
+      titre: "Une question ?",
+      texte: "Écrivez-nous, nous répondons vite.",
+      lienTexte: "Nous écrire sur WhatsApp",
+      lienUrl: "https://wa.me/33780813250"
+    }
   },
 
   /* Contacts cliquables affichés en bas de page. Laisser "" pour masquer. */
   contact: {
-    telephone: "",                                 // ex. "+33 6 12 34 56 78"
+    telephone: "+33 7 80 81 32 50",                                 // ex. "+33 6 12 34 56 78"
     email: ""                                      // ex. "lobna.yassine@example.com"
   },
 
